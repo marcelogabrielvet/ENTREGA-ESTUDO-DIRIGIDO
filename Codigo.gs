@@ -11,6 +11,9 @@ const NOME_PASTA = 'Entregas - Estudos Dirigidos (fotos)';
 const ESTUDOS = { semio: 'Semiologia Veterinária', imagem: 'Diagnóstico por Imagem' };
 const TURMAS = ['Matutino', 'Noturno'];
 const MAX_FOTOS = 12;
+// Prazo final de entrega (horário de Brasília). Depois dele, o envio é recusado.
+const PRAZO = new Date('2026-12-01T23:59:59-03:00');
+const PRAZO_TEXTO = 'terça-feira, 01/12/2026, às 23:59';
 const CABECALHO = ['Data/hora', 'Estudo dirigido', 'Nome', 'Matrícula', 'Turma', 'Nº de fotos', 'Pasta das fotos',
   'Categoria (A/B/C)', 'Uso de IA (S/N)', 'Nota', 'Observação da correção'];
 
@@ -77,11 +80,12 @@ function resposta_(obj) {
 
 /** Teste rápido: abrir a URL do app da web no navegador deve mostrar {"ok":true,...}. */
 function doGet() {
-  return resposta_({ ok: true, status: 'Recebimento de estudos dirigidos ativo' });
+  return resposta_({ ok: true, status: new Date() > PRAZO ? 'Prazo encerrado' : 'Recebimento de estudos dirigidos ativo', prazo: PRAZO_TEXTO });
 }
 
 function doPost(e) {
   try {
+    if (new Date() > PRAZO) return resposta_({ ok: false, erro: 'O prazo de entrega terminou (' + PRAZO_TEXTO + ').' });
     const d = JSON.parse(e.postData.contents);
     const ed = String(d.ed || '');
     const nome = String(d.nome || '').trim().slice(0, 120);
