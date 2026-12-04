@@ -54,7 +54,7 @@ ol.qs{padding-left:22px;margin:8px 0 0}ol.qs li{margin-bottom:10px}
   <p>Medicina Veterinária · Uninassau — responda à mão, fotografe as folhas e envie aqui.</p>
 </header>
 <main>
-  <div id="prazoMsg" class="note"><b>Prazo de entrega:</b> até quinta-feira, 03/12/2026, às 23:59.</div>
+  <div id="prazoMsg" class="note"><b>Prazo de entrega:</b> até sexta-feira, 04/12/2026, às 23:59.</div>
   <div id="cfgMsg" class="note bad" hidden>Plataforma ainda não configurada pelo professor (falta o endereço do Google Apps Script).</div>
   <div class="card">
     <h2>1. Escolha o estudo dirigido</h2>
@@ -101,12 +101,12 @@ const TURMA_FIXA = pTurma === "matutino" ? "Matutino" : pTurma === "noturno" ? "
 const ED_FIXO = pEd === "semio" || pEd === "semiologia" || pEd === "imagem";
 if (TURMA_FIXA) { $("fTurma").value = TURMA_FIXA; $("fTurma").disabled = true; }
 const configurado = /^https:\/\/script\.google\.com\//.test(SCRIPT_URL);
-const PRAZO = new Date("2026-12-03T23:59:59-03:00");
+const PRAZO = new Date("2026-12-04T23:59:59-03:00");
 const encerrado = () => Date.now() > PRAZO.getTime();
 function aplicarPrazo(){
   if (!encerrado()) return;
   $("prazoMsg").className = "note bad";
-  $("prazoMsg").innerHTML = "<b>Prazo encerrado.</b> As entregas foram aceitas até quinta-feira, 03/12/2026, às 23:59.";
+  $("prazoMsg").innerHTML = "<b>Prazo encerrado.</b> As entregas foram aceitas até sexta-feira, 04/12/2026, às 23:59.";
   $("form").hidden = true;
 }
 $("cfgMsg").hidden = configurado;
